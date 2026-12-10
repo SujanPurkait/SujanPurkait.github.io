@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"/><stop offset="1" stop-color="#065f46"/></linearGradient>
+<radialGradient id="r" cx="0.8" cy="0.15" r="0.9"><stop offset="0" stop-color="#34d399" stop-opacity="0.55"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/><rect width="800" height="600" fill="url(#r)"/>
+<g stroke="#ffffff" stroke-opacity="0.07"><path d="M0 0V600"/><path d="M80 0V600"/><path d="M160 0V600"/><path d="M240 0V600"/><path d="M320 0V600"/><path d="M400 0V600"/><path d="M480 0V600"/><path d="M560 0V600"/><path d="M640 0V600"/><path d="M720 0V600"/><path d="M800 0V600"/><path d="M0 0H800"/><path d="M0 80H800"/><path d="M0 160H800"/><path d="M0 240H800"/><path d="M0 320H800"/><path d="M0 400H800"/><path d="M0 480H800"/><path d="M0 560H800"/></g>
+<circle cx="660" cy="110" r="150" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
+<circle cx="660" cy="110" r="95" fill="none" stroke="#34d399" stroke-opacity="0.25" stroke-width="2"/>
+<rect x="70" y="90" width="430" height="290" rx="22" fill="#0b1220" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.25"/>
+<circle cx="105" cy="122" r="8" fill="#f87171"/><circle cx="135" cy="122" r="8" fill="#fbbf24"/><circle cx="165" cy="122" r="8" fill="#34d399"/>
+<rect x="100" y="160" width="240" height="18" rx="9" fill="#34d399"/><rect x="100" y="200" width="360" height="12" rx="6" fill="#e2e8f0" fill-opacity="0.75"/>
+<rect x="100" y="230" width="310" height="12" rx="6" fill="#e2e8f0" fill-opacity="0.5"/><rect x="100" y="260" width="340" height="12" rx="6" fill="#e2e8f0" fill-opacity="0.35"/>
+<rect x="100" y="305" width="130" height="42" rx="21" fill="#34d399"/><rect x="250" y="305" width="130" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.6"/>
+<circle cx="620" cy="330" r="78" fill="#34d399"/><text x="620" y="352" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="700" fill="#0b1220" text-anchor="middle">AI</text>
+<text x="70" y="470" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="700" fill="#ffffff">AI Chat Assistant</text>
+<text x="70" y="515" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#34d399">AI Solution</text>
+<text x="70" y="552" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#e2e8f0">Python • OpenAI API • Redis</text></svg>
