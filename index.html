@@ -1344,6 +1344,7 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
 .chat-svc{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:7px;border-radius:13px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
 .chat-svc b{display:block;font-size:.9rem}.chat-svc span{font-size:.8rem;color:var(--muted)}
 </style>
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -2175,6 +2176,16 @@ $("#enquiryForm").addEventListener("submit",function(e){
   document.body.appendChild(f);
   f.submit();
 });
+
+
+/* plain load starts at hero; only enquiry=sent / explicit anchor may jump */
+(function(){
+  var plain=!location.hash&&!/[?&]enquiry=sent\b/.test(location.search);
+  if(plain){
+    window.scrollTo(0,0);
+    window.addEventListener("load",function(){window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},60)});
+  }
+})();
 
 /* ---------- chatbot ---------- */
 var chatPanel=$("#chatPanel"),chatBody=$("#chatBody"),chatStarted=false;
