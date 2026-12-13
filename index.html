@@ -2047,6 +2047,10 @@ $("#efWhats").addEventListener("click",function(){
   var d=enquiryData();if(!enquiryValid(d))return;
   window.open("https://wa.me/917699180847?text="+encodeURIComponent(enquiryText(d)),"_blank","noopener");
 });
+if(/[?&]enquiry=sent\b/.test(location.search)){
+  var _st=$("#efStatus");
+  if(_st)_st.textContent="Thank you! Your enquiry has been submitted — Sujan will reply personally, usually within a day. For anything urgent, tap Send via WhatsApp.";
+}
 $("#enquiryForm").addEventListener("submit",function(e){
   e.preventDefault();
   var d=enquiryData(),st=$("#efStatus"),btn=$("#efSend");
@@ -2057,22 +2061,32 @@ $("#enquiryForm").addEventListener("submit",function(e){
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download="enquiry-sujan-purkait.csv";document.body.appendChild(a);a.click();a.remove();
-  fetch("https://formsubmit.co/ajax/sujanpurkait@yahoo.com",{
-    method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify({_subject:"New website enquiry — "+d.service,name:d.name,phone:d.phone,email:d.email||"not given",service:d.service,budget:d.budget,preferred_contact:d.preferred,message:d.message||"—"})
-  }).then(function(r){
-    return r.json().catch(function(){return {}}).then(function(data){
-      var ok=data&&(data.success===true||data.success==="true");
-      if(!r.ok||!ok)throw new Error("Enquiry delivery not confirmed");
-      return data;
-    });
-  }).then(function(){
-    st.textContent="Thank you, "+d.name.split(" ")[0]+"! Your enquiry has been sent — Sujan will reply personally, usually within a day.";
-    $("#enquiryForm").reset();
-  }).catch(function(){
-    st.textContent="Sending by email didn't go through — please tap “Send via WhatsApp” above, your details are ready to go.";
-    st.classList.add("err");
-  }).then(function(){btn.disabled=false;btn.textContent="Send Enquiry"});
+  /* Classic FormSubmit POST (not AJAX): AJAX submissions without reCAPTCHA
+     hit FormSubmit's bot-filter limitations and the activation email was
+     never delivered. A normal form post lets FormSubmit run its reCAPTCHA
+     check, trigger activation, and show its own honest result page before
+     returning the visitor here via _next. */
+  st.textContent="Opening the secure email form — please complete the quick check on the next page, then you'll come back here.";
+  var f=document.createElement("form");
+  f.method="POST";
+  f.action="https://formsubmit.co/sujanpurkait@yahoo.com";
+  f.style.display="none";
+  var fields={
+    _subject:"New website enquiry — "+d.service,
+    _template:"table",
+    _next:"https://sujanpurkait.github.io/?enquiry=sent#contact",
+    _url:"https://sujanpurkait.github.io/",
+    name:d.name,phone:d.phone,email:d.email||"not given",
+    service:d.service,budget:d.budget,preferred_contact:d.preferred,
+    message:d.message||"—"
+  };
+  if(d.email)fields._replyto=d.email;
+  Object.keys(fields).forEach(function(k){
+    var i=document.createElement("input");
+    i.type="hidden";i.name=k;i.value=fields[k];f.appendChild(i);
+  });
+  document.body.appendChild(f);
+  f.submit();
 });
 
 /* ---------- chatbot ---------- */
