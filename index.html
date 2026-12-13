@@ -1307,6 +1307,42 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
   .avail{font-size:.68rem;padding:9px 14px}
 }
 
+
+/* service detail modal + clickable cards */
+.svc{cursor:pointer;position:relative}
+.svc:focus-visible{outline:3px solid var(--gold,#c9a24b);outline-offset:3px}
+.svc .svc-price{display:inline-block;margin-top:10px;font-weight:900;color:var(--accent)}
+.svc .go{display:block;margin-top:8px}
+.biz-list span{cursor:pointer}
+.biz-list span:focus-visible{outline:3px solid var(--gold,#c9a24b);outline-offset:2px}
+.svc-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,10,24,.62);backdrop-filter:blur(6px)}
+.svc-modal.open{display:flex}
+.svc-box{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--panel);color:var(--ink);border:1.5px solid var(--line2);border-radius:24px;box-shadow:var(--shadow);padding:26px;position:relative}
+.svc-box h3{font-size:1.45rem;margin:6px 40px 8px 0}
+.svc-box .svc-modal-price{font-size:1.25rem;font-weight:900;color:var(--accent);margin:10px 0}
+.svc-box ul{margin:12px 0;padding-left:20px;line-height:1.7}
+.svc-close{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer;font-size:1.05rem}
+.svc-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.svc-cta a,.svc-cta button{flex:1;min-width:150px;text-align:center;padding:13px 16px;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer;border:none;font-family:inherit;font-size:.95rem}
+.svc-cta .cta-enquiry{background:linear-gradient(135deg,#e3c26e,#b98a2f);color:#171204}
+.svc-cta .cta-wa{background:#1fae54;color:#fff}
+.chat-body .msg{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.chat-panel{width:calc(100vw - 16px);right:8px;height:min(520px,calc(100dvh - 110px))}.svc-box{padding:20px}}
+
+/* chatbot extras */
+.chat-fab .badge{position:absolute;top:-4px;right:-4px;background:#e63946;color:#fff;font-size:.68rem;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:none;place-items:center;padding:0 5px;border:2px solid #fff}
+.chat-fab .badge.show{display:grid}
+.chat-fab.pulse{animation:chatPulse 1.6s infinite}
+@keyframes chatPulse{0%{box-shadow:0 0 0 0 rgba(230,57,70,.55)}70%{box-shadow:0 0 0 16px rgba(230,57,70,0)}100%{box-shadow:0 0 0 0 rgba(230,57,70,0)}}
+.chat-clear{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(231,200,119,.4);color:inherit;width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.95rem}
+.chat-clear+.chat-close{margin-left:8px}
+.msg .typing{display:inline-flex;gap:4px}.msg .typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;animation:ty 1s infinite}.msg .typing i:nth-child(2){animation-delay:.15s}.msg .typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3px)}}
+.chat-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chat-actions a,.chat-actions button{padding:8px 12px;border-radius:999px;font-weight:800;font-size:.8rem;text-decoration:none;cursor:pointer;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font-family:inherit;min-height:36px}
+.chat-actions .act-wa{background:#1fae54;color:#fff;border-color:#1fae54}
+.chat-svc{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:7px;border-radius:13px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
+.chat-svc b{display:block;font-size:.9rem}.chat-svc span{font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1668,7 +1704,7 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
 <button class="fab fab-top" id="topBtn" type="button" aria-label="Back to top">
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
-<button class="fab chat-fab" id="chatFab" type="button" aria-label="Open chat assistant" aria-expanded="false">
+<button class="fab chat-fab" id="chatFab" type="button" aria-label="Open chat assistant" aria-expanded="false"><span class="badge" id="chatBadge">1</span>
   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12.5 10.5h.01M16.5 10.5h.01" stroke-width="3.2"/></svg>
 </button>
 
@@ -1676,16 +1712,31 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
   <div class="chat-head">
     <span class="av">SP</span>
     <div><b>Sujan's Assistant</b><span>● Online — replies instantly</span></div>
-    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
+    <button class="chat-clear" id="chatClear" type="button" aria-label="Clear chat" title="Clear chat">🗑</button><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="chat-quick" id="chatQuick"></div>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Ask about services, price…" autocomplete="off" aria-label="Type your message" />
     <button type="submit">Send</button>
   </form>
+</div>
+
+
+<div class="svc-modal" id="svcModal" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle" aria-hidden="true">
+  <div class="svc-box">
+    <button class="svc-close" id="svcClose" type="button" aria-label="Close service details">✕</button>
+    <h3 id="svcModalTitle"></h3>
+    <p id="svcModalDesc"></p>
+    <div class="svc-modal-price" id="svcModalPrice"></div>
+    <ul id="svcModalList"></ul>
+    <div class="svc-cta">
+      <button type="button" class="cta-enquiry" id="svcEnquiry">Send Enquiry</button>
+      <a class="cta-wa" id="svcWhats" href="https://wa.me/917699180847" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
 </div>
 
 <div class="hire-bar" id="hireBar">
@@ -1767,12 +1818,15 @@ var SKILLS=[
 ];
 
 var SERVICES=[
- ["code","Website Development","Fast, responsive business websites, portfolios, landing pages and web apps — designed to convert visitors into customers."],
- ["phone","Mobile App Development","Cross-platform Android & iOS apps with Flutter — one codebase, native performance, polished user experience."],
- ["gear","Custom Software","Billing systems, inventory tools, dashboards and automation software tailored exactly to how your business runs."],
- ["chart","Digital Marketing","SEO, Google & Meta Ads, social media, YouTube and lead generation — marketing that brings measurable enquiries, not just likes."],
- ["shield","Cyber Security","Security audits, hardening and ethical-hacking practices that keep your website, data and customers safe."],
- ["pen","Graphics & Branding","Logos, brand identities, marketing creatives and video content that make your business look professional everywhere."]
+ ["code","Website Development","Fast, responsive business websites, portfolios, landing pages and web apps — designed to convert visitors into customers.","","Website Development",["Business & portfolio websites","Enquiry form to your email + WhatsApp button","Mobile-friendly, fast loading","Basic SEO setup included"]],
+ ["phone","Mobile App Development","Cross-platform Android & iOS apps with Flutter — one codebase, native performance, polished user experience.","","Mobile App Development",["Android app for your business","Clean, easy-to-use design","Forms, login & notifications as needed","Play Store / Amazon Appstore guidance"]],
+ ["cart","E-Commerce Store","Online stores that sell — catalogue, cart, secure payments and easy order management.","","E-Commerce Store",["Product catalogue & cart","Payment gateway (UPI, cards, Razorpay)","Order & customer management","WhatsApp order alerts"]],
+ ["chart","Digital Marketing & SEO","SEO, Google & Meta Ads, social media, YouTube and lead generation — marketing that brings measurable enquiries, not just likes.","","Digital Marketing",["SEO to rank on Google","Google & Meta ad campaigns","Social media & YouTube growth","Monthly performance reporting"]],
+ ["gear","Custom Software","Billing systems, inventory tools, dashboards and automation software tailored exactly to how your business runs.","","Custom Software",["Billing & inventory systems","Dashboards & reports","Automation of repetitive work","Training & support included"]],
+ ["pen","Logo & Branding","Professional logos, brand identities and marketing creatives that make your business look trusted everywhere.","","Other",["Custom logo design","Brand colours & fonts","Social media creatives","Files for print & online"]],
+ ["bot","AI Chatbot & Automation","AI chatbots for your website or WhatsApp that answer customers instantly, day and night.","","Other",["Answers customer questions 24×7","Collects enquiries automatically","Website & WhatsApp integration","Bengali, Hindi & English replies"]],
+ ["shield","Cyber Security","Security audits, hardening and ethical-hacking practices that keep your website, data and customers safe.","","Cyber Security",["Website security audit","Vulnerability testing","Hardening & safe setup","Ongoing security guidance"]],
+ ["doc","Business Registration & Licensing","Company registration, GST, trademark and licences in India — handled in one place so you can focus on your business.","","Business Registration & Licensing",["Company & MSME registration","GST & IT returns","Trademark & trade licence","FSSAI & drug licence"]]
 ];
 var BIZ=["Company Registration","GST & IT Returns","Trademark & IP","Trade Licence","FSSAI Licence","Drug Licence","MSME Registration","IVR Number","Logo & Branding"];
 
@@ -1857,10 +1911,43 @@ buildFilters($("#skillFilters"),SKILL_FILTERS,function(f){
   $$(".skill-card").forEach(function(c){c.classList.toggle("hide",f!=="all"&&c.getAttribute("data-cat")!==f)});
 });
 
-$("#svcGrid").innerHTML=SERVICES.map(function(s){
-  return '<article class="card svc reveal" data-tilt><div class="ic">'+ICON[s[0]]+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><a class="go" href="#contact">Start with this '+ICON.arrow+'</a></article>';
+$("#svcGrid").innerHTML=SERVICES.map(function(s,i){
+  return '<article class="card svc reveal" data-tilt data-svc="'+i+'" tabindex="0" role="button" aria-label="View details: '+esc(s[1])+'"><div class="ic">'+(ICON[s[0]]||ICON.code)+'</div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><span class="go">View details '+ICON.arrow+'</span></article>';
 }).join("");
-$("#bizList").innerHTML=BIZ.map(function(b){return "<span>"+ICON.check+esc(b)+"</span>"}).join("");
+$("#bizList").innerHTML=BIZ.map(function(b){return '<span data-biz="'+esc(b)+'" tabindex="0" role="button" aria-label="View details: '+esc(b)+'">'+ICON.check+esc(b)+"</span>"}).join("");
+var svcModal=$("#svcModal"),svcCurrent=null;
+function openService(name,desc,price,list,formValue){
+  svcCurrent={name:name,formValue:formValue};
+  $("#svcModalTitle").textContent=name;
+  $("#svcModalDesc").textContent=desc;
+  $("#svcModalPrice").textContent="";$("#svcModalPrice").style.display="none";
+  $("#svcModalList").innerHTML=(list||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("#svcWhats").href="https://wa.me/917699180847?text="+encodeURIComponent("Hello Sujan, I am interested in "+name+". Please share details.");
+  svcModal.classList.add("open");svcModal.setAttribute("aria-hidden","false");
+  $("#svcClose").focus();
+}
+function closeService(){svcModal.classList.remove("open");svcModal.setAttribute("aria-hidden","true")}
+$$("#svcGrid .svc").forEach(function(card){
+  function go(){var s=SERVICES[+card.getAttribute("data-svc")];openService(s[1],s[2],s[3],s[5],s[4])}
+  card.addEventListener("click",go);
+  card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+$$("#bizList span").forEach(function(chip){
+  function go(){openService(chip.getAttribute("data-biz"),"Business registration & licensing service in India, handled end to end with clear guidance on documents and process.","",["Document checklist & guidance","Application filing support","Status updates till completion"],"Business Registration & Licensing")}
+  chip.addEventListener("click",go);
+  chip.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+$("#svcClose").addEventListener("click",closeService);
+svcModal.addEventListener("click",function(e){if(e.target===svcModal)closeService()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeService();if(typeof openChat==="function")openChat(false)}});
+$("#svcEnquiry").addEventListener("click",function(){
+  closeService();
+  var sel=$("#efService");
+  if(sel&&svcCurrent){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===svcCurrent.formValue||sel.options[i].value===svcCurrent.formValue){sel.selectedIndex=i;break}}}
+  var msg=$("#efMsg");if(msg&&svcCurrent&&!msg.value)msg.value="I am interested in "+svcCurrent.name+". Please share details.";
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){var n=$("#efName");if(n)n.focus({preventScroll:true})},700);
+});
 
 $("#projGrid").innerHTML=PROJECTS.map(function(p){
   var ext=p[7].indexOf("http")===0?' target="_blank" rel="noopener"':"";
@@ -2092,49 +2179,239 @@ $("#enquiryForm").addEventListener("submit",function(e){
 /* ---------- chatbot ---------- */
 var chatPanel=$("#chatPanel"),chatBody=$("#chatBody"),chatStarted=false;
 function addMsg(text,who){
-  var m=document.createElement("div");m.className="msg "+who;m.innerHTML=text;
+  var m=document.createElement("div");m.className="msg "+who;m.innerHTML=String(text).replace(/\n/g,"<br>");
   chatBody.appendChild(m);chatBody.scrollTop=chatBody.scrollHeight;
 }
-var BOT_RULES=[
- [/price|cost|charge|quote|budget|দাম|খরচ|कीमत/i,"Every project is quoted by scope — no fixed price list and no hidden charges. Tell me what you want to build on <a href=\"https://wa.me/917699180847\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> and you'll get a free, exact quote before any work begins."],
- [/website|web site|site|ওয়েবসাইট|वेबसाइट/i,"Sujan builds fast, responsive business websites, portfolios, landing pages and web apps — with enquiry forms, WhatsApp buttons and SEO setup. See the <a href=\"#services\">Services</a> section, or message on <a href=\"https://wa.me/917699180847\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> to start."],
- [/app|android|ios|flutter|অ্যাপ|ऐप/i,"Mobile apps are built with Flutter — one codebase for Android & iOS, native performance and a polished user experience. Share your app idea on <a href=\"https://wa.me/917699180847\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> for a free consultation."],
- [/shop|e-?commerce|store|sell|দোকান|दुकान/i,"Online stores on Shopify, WooCommerce and custom builds — catalogue, cart, payments (Stripe, PayPal, Razorpay) and admin tools included."],
- [/market|seo|ads|google|meta|youtube|মার্কেটিং/i,"Digital marketing covers SEO, Google & Meta Ads, social media, YouTube and lead generation — focused on measurable enquiries, not just likes. Sujan is Google-certified in digital marketing & data analytics."],
- [/security|hack|safe|সিকিউরিটি/i,"Cyber security services include security audits, hardening and ethical-hacking practices that keep your website, data and customers safe."],
- [/regist|gst|company|licen[cs]e|trademark|fssai|msme/i,"Business registration & licensing (India) is handled too: company registration, GST & IT returns, trademark, trade licence, FSSAI, drug licence, MSME and IVR numbers."],
- [/contact|call|phone|whatsapp|email|যোগাযোগ|संपर्क/i,"You can reach Sujan directly:\nCall / WhatsApp: <a href=\"tel:+917699180847\">+91 76991 80847</a>\nEmail: <a href=\"mailto:sujanpurkait@yahoo.com\">sujanpurkait@yahoo.com</a>\nBased in Diamond Harbour, working remotely worldwide."],
- [/certif|ibm|infosys|uipath|যোগ্যতা/i,"Sujan is certified by IBM and Infosys (Python Developer), Google (Digital Marketer & Data Analyst) and UiPath (Robotic Process Automation) — with 6+ years of hands-on experience."],
- [/time|long|deadline|কতদিন|कितना समय/i,"Timelines depend on the size of the project. A realistic schedule is agreed in the proposal stage, with progress updates at every step — design, build, testing and launch."],
- [/hello|hi|hey|namaste|হ্যালো|নমস্কার|नमस्ते/i,"Hello! 👋 I'm Sujan's assistant. Ask me about websites, apps, e-commerce, marketing, pricing — or tap a topic below."]
+var WA='<a href="https://wa.me/917699180847" target="_blank" rel="noopener">WhatsApp (+91 76991 80847)</a>';
+var MAIL='<a href="mailto:sujanpurkait@yahoo.com">sujanpurkait@yahoo.com</a>';
+var FORM='<a href="#contact">enquiry form</a>';
+function botLang(q){
+  if(/[\u0980-\u09FF]/.test(q))return "bn";
+  if(/[\u0900-\u097F]/.test(q))return "hi";
+  if(/\b(ami|amar|apni|koto|dam|khoroch|lagbe|chai|kobe|kothay|bolun|dhonnobad|namaskar|website banate|app banate)\b/i.test(q))return "bn";
+  if(/\b(mujhe|mera|aap|kitna|chahiye|kab|kahan|dhanyavad|namaste|banana hai|batao)\b/i.test(q))return "hi";
+  return "en";
+}
+var BOT_TOPICS=[
+ [/arrow puzzle|ludo|game|gaming|খেলা|গেম|गेम|खेल/i,{
+  en:"Sujan also builds games — like <b>Arrow Puzzle</b> (tap arrows to clear the board, unlimited levels) and a 3D <b>Ludo</b> game. Want a game for your business or app? Message on "+WA+".",
+  bn:"সুজন গেমও বানান — যেমন <b>Arrow Puzzle</b> (তীরে tap করে বোর্ড খালি করা, unlimited level) আর 3D <b>Ludo</b>। আপনার জন্য গেম বানাতে চাইলে "+WA+"-এ মেসেজ করুন।",
+  hi:"Sujan games bhi banate hain — jaise <b>Arrow Puzzle</b> (arrow tap karke board clear, unlimited levels) aur 3D <b>Ludo</b>. Game banwana ho to "+WA+" par message karein."}],
+ [/enquir|inquir|form|quote form|ফর্ম|এনকোয়ারি|फॉर्म|पूछताछ/i,{
+  en:"You can send an enquiry using the "+FORM+" at the bottom of this page — it goes straight to Sujan's email. Or simply message on "+WA+".",
+  bn:"পেজের নিচে "+FORM+" ভরে পাঠালেই enquiry সরাসরি সুজনের email-এ যাবে। অথবা "+WA+"-এ মেসেজ করুন।",
+  hi:"Page ke neeche "+FORM+" bharkar bhejein — enquiry seedha Sujan ke email par jayegi. Ya "+WA+" par message karein."}],
+ [/price|cost|charge|quote|budget|rate|দাম|খরচ|কত টাকা|कीमत|कितना|दाम|खर्च/i,{
+  en:"Price depends on the scope and features of your project — Sujan will give you a clear quote before any work begins, with no hidden charges. Tell me your project on "+WA+" or send the "+FORM+".",
+  bn:"দাম প্রজেক্টের কাজ ও feature অনুযায়ী — কাজ শুরুর আগেই সুজন পরিষ্কার quote দেবেন, লুকানো খরচ নেই। "+WA+"-এ আপনার প্রজেক্ট বলুন অথবা "+FORM+" পাঠান।",
+  hi:"Daam project ke kaam aur features par nirbhar karta hai — kaam shuru hone se pehle Sujan clear quote denge, koi hidden charge nahi. "+WA+" par project batayein ya "+FORM+" bhejein."}],
+ [/e-?commerce|online store|shop|sell online|দোকান|অনলাইন শপ|दुकान|ऑनलाइन स्टोर/i,{
+  en:"Online stores — catalogue, cart, secure payments (UPI/cards/Razorpay) and easy order management. See <a href=\"#services\">Services</a> or message on "+WA+".",
+  bn:"অনলাইন দোকান — product catalogue, cart, নিরাপদ payment (UPI/card/Razorpay) আর সহজ order management। "+WA+"-এ মেসেজ করুন।",
+  hi:"Online store — catalogue, cart, secure payment (UPI/card/Razorpay) aur easy order management. "+WA+" par message karein."}],
+ [/chatbot|ai bot|automation|চ্যাটবট|चैटबॉट/i,{
+  en:"AI chatbots — for your website or WhatsApp, answering customers 24×7 in Bengali, Hindi and English, and collecting enquiries automatically. Message on "+WA+".",
+  bn:"AI chatbot — website বা WhatsApp-এ, বাংলা/হিন্দি/ইংরেজিতে ২৪ ঘণ্টা customer-এর উত্তর দেয় আর enquiry জমা করে। "+WA+"-এ মেসেজ করুন।",
+  hi:"AI chatbot — website ya WhatsApp par, Bengali/Hindi/English mein 24×7 jawab deta hai aur enquiry collect karta hai. "+WA+" par message karein."}],
+ [/logo|brand|graphics|design|লোগো|ব্র্যান্ড|लोगो|ब्रांड/i,{
+  en:"Logo design — custom logo, brand colours and social media creatives, with files for print and online. Message on "+WA+".",
+  bn:"Logo design — custom logo, brand colour আর social media creative, print ও online দুটোরই file সহ। "+WA+"-এ মেসেজ করুন।",
+  hi:"Logo design — custom logo, brand colours aur social media creatives, print aur online dono files ke saath. "+WA+" par message karein."}],
+ [/website|web site|ওয়েবসাইট|वेबसाइट/i,{
+  en:"Business websites — fast, mobile-friendly, with enquiry form to your email, WhatsApp button and basic SEO. Tap any service card above for details, or message on "+WA+".",
+  bn:"Business website — দ্রুত, mobile-friendly, email-এ enquiry form, WhatsApp button আর basic SEO সহ। বিস্তারিত জানতে "+WA+"-এ মেসেজ করুন।",
+  hi:"Business website — fast, mobile-friendly, email par enquiry form, WhatsApp button aur basic SEO ke saath. Details ke liye "+WA+" par message karein."}],
+ [/\bapp\b|android|ios|flutter|অ্যাপ|ऐप|मोबाइल ऐप/i,{
+  en:"Mobile apps — Android (and iOS with Flutter), clean design, forms/login/notifications as needed. Share your app idea on "+WA+".",
+  bn:"Mobile app — Android (Flutter দিয়ে iOS-ও), পরিষ্কার design, দরকারমতো form/login/notification। আপনার app idea "+WA+"-এ বলুন।",
+  hi:"Mobile app — Android (Flutter se iOS bhi), saaf design, zaroorat ke hisaab se form/login/notification. Apna app idea "+WA+" par batayein."}],
+ [/software|billing|inventory|dashboard|সফটওয়্যার|सॉफ्टवेयर/i,{
+  en:"Custom software — billing, inventory, dashboards and automation built exactly for how your business runs. Message on "+WA+".",
+  bn:"Custom software — billing, inventory, dashboard আর automation, আপনার ব্যবসার ধরন অনুযায়ী। "+WA+"-এ মেসেজ করুন।",
+  hi:"Custom software — billing, inventory, dashboard aur automation, aapke business ke hisaab se. "+WA+" par message karein."}],
+ [/market|seo|ads|google ads|meta ads|youtube|social media|মার্কেটিং|मार्केटिंग/i,{
+  en:"Digital marketing & SEO — Google ranking, Google/Meta ads, social media and YouTube growth with monthly reporting. Message on "+WA+".",
+  bn:"Digital marketing ও SEO — Google-এ ranking, Google/Meta ads, social media ও YouTube growth, মাসিক report সহ। "+WA+"-এ মেসেজ করুন।",
+  hi:"Digital marketing aur SEO — Google ranking, Google/Meta ads, social media aur YouTube growth, monthly report ke saath. "+WA+" par message karein."}],
+ [/security|hack|cyber|সিকিউরিটি|हैक|सुरक्षा/i,{
+  en:"Cyber security — website audits, vulnerability testing and hardening to keep your site and customer data safe. Contact for quote on "+WA+".",
+  bn:"Cyber security — website audit, vulnerability testing আর hardening, যাতে আপনার site ও customer data নিরাপদ থাকে। দাম জানতে "+WA+"-এ মেসেজ করুন।",
+  hi:"Cyber security — website audit, vulnerability testing aur hardening, taaki aapki site aur customer data safe rahe. Quote ke liye "+WA+" par message karein."}],
+ [/regist|gst|company|licen[cs]e|trademark|fssai|msme|রেজিস্ট্রেশন|पंजीकरण|लाइसेंस/i,{
+  en:"Business registration & licensing (India): company & MSME registration, GST & IT returns, trademark, trade/FSSAI/drug licence, IVR numbers. Contact for quote on "+WA+".",
+  bn:"Business registration ও licensing (ভারত): company ও MSME registration, GST ও IT return, trademark, trade/FSSAI/drug licence, IVR number। দাম জানতে "+WA+"-এ মেসেজ করুন।",
+  hi:"Business registration aur licensing (India): company aur MSME registration, GST aur IT returns, trademark, trade/FSSAI/drug licence, IVR number. Quote ke liye "+WA+" par message karein."}],
+ [/certif|ibm|infosys|uipath|যোগ্যতা|प्रमाणपत्र/i,{
+  en:"Sujan is certified by <b>IBM & Infosys</b> (Python Developer), <b>Google</b> (Digital Marketer & Data Analyst) and <b>UiPath</b> (Robotic Process Automation).",
+  bn:"সুজন <b>IBM ও Infosys</b> (Python Developer), <b>Google</b> (Digital Marketer ও Data Analyst) আর <b>UiPath</b> (Robotic Process Automation) থেকে certified।",
+  hi:"Sujan <b>IBM aur Infosys</b> (Python Developer), <b>Google</b> (Digital Marketer aur Data Analyst) aur <b>UiPath</b> (Robotic Process Automation) se certified hain."}],
+ [/experience|years|অভিজ্ঞতা|अनुभव|कितने साल/i,{
+  en:"Sujan has <b>6+ years</b> of experience building websites, mobile apps, custom software and digital marketing for businesses.",
+  bn:"সুজনের <b>৬+ বছরের</b> অভিজ্ঞতা — website, mobile app, custom software আর digital marketing-এ।",
+  hi:"Sujan ko <b>6+ saal</b> ka experience hai — websites, mobile apps, custom software aur digital marketing mein."}],
+ [/where|location|address|based|কোথায়|ঠিকানা|कहाँ|पता/i,{
+  en:"Sujan is based in <b>Diamond Harbour, West Bengal, India</b> and works remotely with clients across India and worldwide.",
+  bn:"সুজন <b>Diamond Harbour, West Bengal</b>-এ থাকেন, আর ভারতসহ সারা বিশ্বের client-দের সঙ্গে remote-এ কাজ করেন।",
+  hi:"Sujan <b>Diamond Harbour, West Bengal</b> mein hain aur India aur duniya bhar ke clients ke saath remote kaam karte hain."}],
+ [/time|long|deadline|delivery|কতদিন|সময়|कितना समय|कब तक/i,{
+  en:"Timelines depend on project size — a simple website takes a few days, apps/software longer. A clear schedule is agreed before starting, with progress updates. Ask on "+WA+".",
+  bn:"সময় প্রজেক্ট অনুযায়ী — সাধারণ website কয়েক দিন, app/software বেশি। শুরুর আগেই পরিষ্কার schedule ঠিক হয়। "+WA+"-এ জিজ্ঞেস করুন।",
+  hi:"Samay project ke hisaab se — simple website kuch din, app/software zyada. Shuru se pehle clear schedule tay hota hai. "+WA+" par poochhein."}],
+ [/service|offer|what do you do|সার্ভিস|কী কী করেন|सेवा|क्या करते/i,{
+  en:"Services: Website, Mobile App, E-Commerce, Digital Marketing/SEO, Custom Software, Logo, AI Chatbot, Cyber Security and Business Registration. Tap a service card for details.",
+  bn:"সার্ভিস: Website, Mobile App, E-Commerce, Digital Marketing/SEO, Custom Software, Logo, AI Chatbot, Cyber Security আর Business Registration। বিস্তারিত দেখতে service card-এ tap করুন।",
+  hi:"Services: Website, Mobile App, E-Commerce, Digital Marketing/SEO, Custom Software, Logo, AI Chatbot, Cyber Security aur Business Registration. Details ke liye service card par tap karein."}],
+ [/contact|call|phone|whatsapp|email|যোগাযোগ|संपर्क|फोन/i,{
+  en:"Reach Sujan directly:\nCall / WhatsApp: "+WA+"\nEmail: "+MAIL+"\nOr use the "+FORM+" below. Based in Diamond Harbour, working worldwide.",
+  bn:"সুজনের সঙ্গে সরাসরি যোগাযোগ:\nCall / WhatsApp: "+WA+"\nEmail: "+MAIL+"\nঅথবা নিচের "+FORM+" ভরুন।",
+  hi:"Sujan se seedha sampark karein:\nCall / WhatsApp: "+WA+"\nEmail: "+MAIL+"\nYa neeche "+FORM+" bharein."}],
+ [/support|after launch|maintenance|সাপোর্ট|सपोर्ट/i,{
+  en:"Yes — after launch Sujan provides ongoing support, updates and security checks so your website/app keeps performing. Message on "+WA+".",
+  bn:"হ্যাঁ — launch-এর পরেও support, update আর security check দেওয়া হয়, যাতে website/app ঠিকমতো চলে। "+WA+"-এ মেসেজ করুন।",
+  hi:"Haan — launch ke baad bhi support, updates aur security checks milte hain taaki website/app sahi chale. "+WA+" par message karein."}],
+ [/remote|outside|other city|abroad|দূরে|বাইরে|दूर|बाहर/i,{
+  en:"Yes, Sujan works fully remotely with clients across India and worldwide — by call, WhatsApp, email and video meeting.",
+  bn:"হ্যাঁ, সুজন ভারতসহ সারা বিশ্বের client-দের সঙ্গে পুরোপুরি remote-এ কাজ করেন — call, WhatsApp, email আর video meeting-এ।",
+  hi:"Haan, Sujan India aur duniya bhar ke clients ke saath poori tarah remote kaam karte hain — call, WhatsApp, email aur video meeting par."}],
+ [/payment|pay|advance|পেমেন্ট|টাকা দেওয়া|भुगतान|पैसे/i,{
+  en:"Payment terms are agreed clearly in the quote before work starts — no hidden charges. Discuss your project on "+WA+".",
+  bn:"Payment-এর নিয়ম কাজ শুরুর আগেই quote-এ পরিষ্কার ঠিক হয় — লুকানো খরচ নেই। "+WA+"-এ প্রজেক্ট নিয়ে কথা বলুন।",
+  hi:"Payment terms kaam shuru hone se pehle quote mein saaf tay hote hain — koi hidden charge nahi. "+WA+" par project discuss karein."}],
+ [/thank|ধন্যবাদ|धन्यवाद|शुक्रिया/i,{
+  en:"You're welcome! Anything else — websites, apps, price or marketing — just ask, or message Sujan on "+WA+".",
+  bn:"স্বাগতম! আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা "+WA+"-এ সুজনকে মেসেজ করুন।",
+  hi:"Dhanyavad! Kuch aur jaanna ho to poochhein, ya "+WA+" par Sujan ko message karein."}],
+ [/bye|goodbye|বিদায়|अलविदा/i,{
+  en:"Goodbye! When you're ready to start, message Sujan on "+WA+" — replies personally.",
+  bn:"বিদায়! শুরু করতে চাইলে "+WA+"-এ সুজনকে মেসেজ করুন — নিজেই উত্তর দেন।",
+  hi:"Alvida! Shuru karna ho to "+WA+" par Sujan ko message karein — khud jawab dete hain."}],
+ [/\b(hello|hi|hey|namaste|namaskar)\b|হ্যালো|নমস্কার|नमस्ते|हैलो/i,{
+  en:"Hello! 👋 I'm Sujan's assistant. Ask me about websites, apps, e-commerce, marketing or pricing — or tap a topic below.",
+  bn:"নমস্কার! 👋 আমি সুজনের সহকারী। Website, app, e-commerce, marketing বা দাম নিয়ে জিজ্ঞেস করুন — অথবা নিচের topic-এ tap করুন।",
+  hi:"Namaste! 👋 Main Sujan ka assistant hoon. Website, app, e-commerce, marketing ya daam ke baare mein poochhein — ya neeche topic par tap karein."}]
 ];
 function botReply(q){
-  for(var i=0;i<BOT_RULES.length;i++){if(BOT_RULES[i][0].test(q))return BOT_RULES[i][1]}
-  return "Good question! For anything specific, message Sujan directly on <a href=\"https://wa.me/917699180847\" target=\"_blank\" rel=\"noopener\">WhatsApp (+91 76991 80847)</a> or email <a href=\"mailto:sujanpurkait@yahoo.com\">sujanpurkait@yahoo.com</a> — he replies personally.";
+  var lang=botLang(q);
+  for(var i=0;i<BOT_TOPICS.length;i++){if(BOT_TOPICS[i][0].test(q))return BOT_TOPICS[i][1][lang]||BOT_TOPICS[i][1].en}
+  if(lang==="bn")return "ভালো প্রশ্ন! এটা নিয়ে সুজন নিজে ভালো বলতে পারবেন — "+WA+"-এ মেসেজ করুন, "+MAIL+"-এ email করুন, অথবা নিচের "+FORM+" ভরে পাঠান।";
+  if(lang==="hi")return "Achha sawaal hai! Is par Sujan khud behtar batayenge — "+WA+" par message karein, "+MAIL+" par email karein, ya neeche "+FORM+" bharkar bhejein.";
+  return "Good question! Sujan can answer that best himself — message on "+WA+", email "+MAIL+", or send the "+FORM+" below and he'll reply personally.";
 }
-var QUICK=["Services","Price / Quote","Mobile App","E-Commerce","Contact"];
-$("#chatQuick").innerHTML=QUICK.map(function(q){return '<button type="button">'+q+"</button>"}).join("");
-$$("#chatQuick button").forEach(function(b){b.addEventListener("click",function(){
-  addMsg(esc(b.textContent),"user");
-  setTimeout(function(){addMsg(botReply(b.textContent),"bot")},420);
-})});
+var QUICK=["Services","Website","Mobile App","E-Commerce","Marketing","Logo","AI Chatbot","Games","Price / Quote","Start Enquiry","Contact"];
+var LEAD=null;
+function setChips(list){
+  $("#chatQuick").innerHTML=list.map(function(q){return '<button type="button">'+esc(q)+"</button>"}).join("");
+  $$("#chatQuick button").forEach(function(b){b.addEventListener("click",function(){askBot(b.textContent)})});
+}
+setChips(QUICK);
+function actionButtons(){
+  return '<div class="chat-actions"><a class="act-wa" href="https://wa.me/917699180847" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+917699180847">Call</a><a href="mailto:sujanpurkait@yahoo.com">Email</a><a href="#contact">Enquiry Form</a></div>';
+}
+function serviceCards(){
+  return SERVICES.map(function(sv){return '<button type="button" class="chat-svc" data-chat-svc="'+esc(sv[1])+'"><b>'+esc(sv[1])+'</b><span>'+esc(sv[2])+'</span></button>'}).join("");
+}
+function bindServiceCards(){
+  $$("#chatBody [data-chat-svc]").forEach(function(b){
+    if(b._bound)return;b._bound=true;
+    b.addEventListener("click",function(){
+      var name=b.getAttribute("data-chat-svc"),sv=null;
+      SERVICES.forEach(function(x){if(x[1]===name)sv=x});
+      if(!sv)return;
+      addMsg(esc(name),"user");
+      setTimeout(function(){
+        addMsg("<b>"+esc(sv[1])+"</b><br>"+esc(sv[2])+"<br>• "+sv[5].map(esc).join("<br>• ")+actionButtons(),"bot");
+        setChips(["Start Enquiry","WhatsApp","Services","Price / Quote"]);
+      },350);
+    });
+  });
+}
+function leadReply(text){
+  var lang=botLang(text);
+  if(!LEAD.step||LEAD.step==="name"){
+    LEAD.name=text;LEAD.step="phone";
+    return lang==="bn"?"ধন্যবাদ "+esc(text)+"! আপনার phone / WhatsApp number-টা দিন।":lang==="hi"?"Dhanyavad "+esc(text)+"! Apna phone / WhatsApp number dein.":"Thanks "+esc(text)+"! Please share your phone / WhatsApp number.";
+  }
+  if(LEAD.step==="phone"){
+    var digits=text.replace(/\D/g,"");
+    if(digits.length<10)return lang==="bn"?"Number-টা ঠিক মনে হচ্ছে না — ১০ সংখ্যার mobile number দিন।":lang==="hi"?"Number sahi nahi lag raha — 10 digit ka mobile number dein.":"That number looks incomplete — please enter a 10-digit mobile number.";
+    LEAD.phone=text;LEAD.step="service";
+    setTimeout(function(){setChips(SERVICES.map(function(sv){return sv[1]}))},50);
+    return lang==="bn"?"কোন service লাগবে? নিচ থেকে বেছে নিন বা লিখুন।":lang==="hi"?"Kaunsi service chahiye? Neeche se chunein ya likhein.":"Which service do you need? Pick below or type it.";
+  }
+  if(LEAD.step==="service"){
+    LEAD.service=text;LEAD.step="done";
+    var summary="Name: "+LEAD.name+"\nPhone: "+LEAD.phone+"\nService: "+LEAD.service;
+    var waLink="https://wa.me/917699180847?text="+encodeURIComponent("Hello Sujan, new enquiry from your website chat.\n"+summary);
+    setTimeout(function(){setChips(QUICK)},50);
+    return (lang==="bn"?"হয়ে গেছে! আপনার তথ্য:\n":lang==="hi"?"Ho gaya! Aapki jaankari:\n":"Done! Your details:\n")+esc(summary)+
+      '<div class="chat-actions"><a class="act-wa" href="'+waLink+'" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="leadFillForm">Fill Enquiry Form</button></div>';
+  }
+  return null;
+}
+function bindLeadForm(){
+  var b=$("#leadFillForm");if(!b||b._bound)return;b._bound=true;
+  b.addEventListener("click",function(){
+    if(!LEAD)return;
+    $("#efName").value=LEAD.name||"";$("#efPhone").value=LEAD.phone||"";
+    var sel=$("#efService");
+    SERVICES.forEach(function(sv){if(sv[1]===LEAD.service){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===sv[4])sel.selectedIndex=i}}});
+    $("#efMsg").value="Enquiry from website chat for "+(LEAD.service||"a service")+". Please contact me.";
+    openChat(false);
+    document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+  });
+}
+function askBot(text){
+  addMsg(esc(text),"user");
+  var t=document.createElement("div");t.className="msg bot";t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';chatBody.appendChild(t);chatBody.scrollTop=chatBody.scrollHeight;
+  setTimeout(function(){
+    var reply;
+    if(LEAD&&LEAD.step!=="done"){reply=leadReply(text)}
+    else if(/start enquiry|enquiry start|lead|book|hire|শুরু কর|এনকোয়ারি শুরু|शुरू कर/i.test(text)){
+      LEAD={step:"name-ask"};
+      var lang=botLang(text);
+      reply=lang==="bn"?"অবশ্যই! আপনার নামটা বলুন।":lang==="hi"?"Bilkul! Apna naam batayein.":"Sure! What's your name?";
+      LEAD.step="name";
+    }
+    else if(/^services$/i.test(text.trim())||/what services|সার্ভিস|सेवा/i.test(text)){
+      reply=botReply(text)+serviceCards();
+    }
+    else reply=botReply(text);
+    t.innerHTML=String(reply).replace(/\n/g,"<br>");
+    chatBody.scrollTop=chatBody.scrollHeight;
+    bindServiceCards();bindLeadForm();
+    if(!LEAD||LEAD.step==="done")setChips(["Start Enquiry","Services","Price / Quote","Contact"]);
+  },450);
+}
 function openChat(open){
   chatPanel.classList.toggle("open",open);
+  if(open){var bd=$("#chatBadge");if(bd)bd.classList.remove("show");$("#chatFab").classList.remove("pulse")}
   $("#chatFab").setAttribute("aria-expanded",open?"true":"false");
+  $("#chatFab").setAttribute("aria-label",open?"Close chat assistant":"Open chat assistant");
   if(open&&!chatStarted){
     chatStarted=true;
-    addMsg("Hello! I'm <b>Sujan's assistant</b>. I can help with services, pricing and getting started — what are you looking to build?","bot");
+    addMsg("Hello! I'm <b>Sujan's assistant</b>. Ask about services, or tap <b>Start Enquiry</b> and I'll take your details."+actionButtons(),"bot");
   }
-  if(open)setTimeout(function(){$("#chatInput").focus()},80);
+  if(open&&window.innerWidth>700)setTimeout(function(){$("#chatInput").focus()},80);
 }
 $("#chatFab").addEventListener("click",function(){openChat(!chatPanel.classList.contains("open"))});
-$("#chatClose").addEventListener("click",function(){openChat(false)});
+$("#chatClose").addEventListener("click",function(){openChat(false);$("#chatFab").focus()});
 $("#chatForm").addEventListener("submit",function(e){
   e.preventDefault();
   var v=$("#chatInput").value.trim();if(!v)return;
-  addMsg(esc(v),"user");$("#chatInput").value="";
-  setTimeout(function(){addMsg(botReply(v),"bot")},450);
+  $("#chatInput").value="";
+  askBot(v);
 });
+$("#chatClear").addEventListener("click",function(){
+  chatBody.innerHTML="";LEAD=null;chatStarted=true;
+  addMsg("Chat cleared. Hello! I'm <b>Sujan's assistant</b> — ask about services or tap <b>Start Enquiry</b>."+actionButtons(),"bot");
+  setChips(QUICK);
+});
+setTimeout(function(){
+  if(!chatStarted&&!chatPanel.classList.contains("open")){
+    var bd=$("#chatBadge");if(bd)bd.classList.add("show");
+    $("#chatFab").classList.add("pulse");
+  }
+},6000);
 
 /* ---------- language ---------- */
 var I18N={
