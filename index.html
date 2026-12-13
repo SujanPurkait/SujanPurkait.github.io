@@ -1343,6 +1343,17 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
 .chat-actions .act-wa{background:#1fae54;color:#fff;border-color:#1fae54}
 .chat-svc{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:7px;border-radius:13px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
 .chat-svc b{display:block;font-size:.9rem}.chat-svc span{font-size:.8rem;color:var(--muted)}
+
+/* fault fixes 2026-12-13 */
+.testi blockquote,.testi .who b,.testi .who span{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.ttrack .testi{min-width:0;width:100%;box-sizing:border-box}
+.cat-label{overflow-wrap:break-word;hyphens:auto;min-width:0}
+.logo-cat{grid-template-columns:minmax(150px,190px) minmax(0,1fr)}
+.tile span{overflow-wrap:anywhere;word-break:break-word}
+.hire-bar{max-width:min(720px,calc(100vw - 110px))}
+@media(max-width:640px){.hire-bar{left:10px;right:86px;transform:translateY(200%);width:auto;max-width:none}body.hire-on .hire-bar{transform:translateY(0)}}
+.nav-cta:hover,.hb-hire:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.nav-cta,.hb-hire{transition:filter .2s,transform .2s}
 </style>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
 </head>
@@ -1632,7 +1643,7 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
               <option>Website Development</option><option>Mobile App Development</option>
               <option>Custom Software</option><option>Digital Marketing</option>
               <option>Cyber Security</option><option>E-Commerce Store</option>
-              <option>Business Registration &amp; Licensing</option><option>Other</option>
+              <option>Logo &amp; Branding</option><option>AI Chatbot &amp; Automation</option><option>Business Registration &amp; Licensing</option><option>Other</option>
             </select></div>
         </div>
         <div class="row">
@@ -1673,7 +1684,7 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
         <li><a href="#about">About</a></li><li><a href="#platforms">Platforms</a></li>
         <li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li>
         <li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li>
-        <li><a href="#process">How I Work</a></li><li><a href="#faq">FAQ</a></li>
+        <li><a href="#process">How I Work</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy Policy</a></li>
       </ul></div>
       <div><h4>Services</h4><ul>
         <li><a href="#services">Website Development</a></li>
@@ -1693,7 +1704,7 @@ html[data-theme="light"] .chat-form button{background:linear-gradient(135deg,#12
     </div>
     <div class="foot-in">
       <span>© <span id="year">2026</span> Sujan Purkait · IT Engineer · Diamond Harbour, India</span>
-      <a href="#top">Back to top ↑</a>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="#top">Back to top ↑</a></span>
     </div>
   </div>
 </footer>
@@ -1824,22 +1835,18 @@ var SERVICES=[
  ["cart","E-Commerce Store","Online stores that sell — catalogue, cart, secure payments and easy order management.","","E-Commerce Store",["Product catalogue & cart","Payment gateway (UPI, cards, Razorpay)","Order & customer management","WhatsApp order alerts"]],
  ["chart","Digital Marketing & SEO","SEO, Google & Meta Ads, social media, YouTube and lead generation — marketing that brings measurable enquiries, not just likes.","","Digital Marketing",["SEO to rank on Google","Google & Meta ad campaigns","Social media & YouTube growth","Monthly performance reporting"]],
  ["gear","Custom Software","Billing systems, inventory tools, dashboards and automation software tailored exactly to how your business runs.","","Custom Software",["Billing & inventory systems","Dashboards & reports","Automation of repetitive work","Training & support included"]],
- ["pen","Logo & Branding","Professional logos, brand identities and marketing creatives that make your business look trusted everywhere.","","Other",["Custom logo design","Brand colours & fonts","Social media creatives","Files for print & online"]],
- ["bot","AI Chatbot & Automation","AI chatbots for your website or WhatsApp that answer customers instantly, day and night.","","Other",["Answers customer questions 24×7","Collects enquiries automatically","Website & WhatsApp integration","Bengali, Hindi & English replies"]],
+ ["pen","Logo & Branding","Professional logos, brand identities and marketing creatives that make your business look trusted everywhere.","","Logo & Branding",["Custom logo design","Brand colours & fonts","Social media creatives","Files for print & online"]],
+ ["bot","AI Chatbot & Automation","AI chatbots for your website or WhatsApp that answer customers instantly, day and night.","","AI Chatbot & Automation",["Answers customer questions 24×7","Collects enquiries automatically","Website & WhatsApp integration","Bengali, Hindi & English replies"]],
  ["shield","Cyber Security","Security audits, hardening and ethical-hacking practices that keep your website, data and customers safe.","","Cyber Security",["Website security audit","Vulnerability testing","Hardening & safe setup","Ongoing security guidance"]],
  ["doc","Business Registration & Licensing","Company registration, GST, trademark and licences in India — handled in one place so you can focus on your business.","","Business Registration & Licensing",["Company & MSME registration","GST & IT returns","Trademark & trade licence","FSSAI & drug licence"]]
 ];
-var BIZ=["Company Registration","GST & IT Returns","Trademark & IP","Trade Licence","FSSAI Licence","Drug Licence","MSME Registration","IVR Number","Logo & Branding"];
+var BIZ=["Company Registration","GST & IT Returns","Trademark & IP","Trade Licence","FSSAI Licence","Drug Licence","MSME Registration","IVR Number"];
 
 var PROJ_FILTERS=[["all","All Projects"],["oss","Open Source (GitHub)"],["client","Client Highlights"]];
 var PROJECTS=[
  ["oss","t1","GitHub · Web App","TM","TrustMeds — Pharmacist Billing Website","Complete pharmacy billing software with inventory management, GST-ready billing and an expiry tracker that flags medicines before they go out of date.",["PHP","Billing","Inventory","GST"],"https://github.com/SujanPurkait/Pharmacist-billing-Website","View on GitHub"],
  ["oss","t2","GitHub · Utilities","TL","Tools — Image Optimizer Pro & PDF Compressor","A handy toolkit for everyday file work: Image Optimizer Pro for fast, quality-preserving image compression, and a PDF Compressor that shrinks documents in seconds.",["Image Tools","PDF","Utilities"],"https://github.com/SujanPurkait/Tools","View on GitHub"],
- ["oss","t3","GitHub · Utility","RD","myRDP — Remote Desktop Utility","A remote desktop utility for quick, dependable remote access and support sessions — built for real-world IT support work.",["Remote Access","IT Support"],"https://github.com/SujanPurkait/myRDP","View on GitHub"],
- ["client","t4","Highlight · FinTech","SF","SecureFin Banking App","A secure mobile banking experience with a strong focus on safe authentication, clean account dashboards and trustworthy transaction flows.",["Flutter","FinTech","Security"],"#contact","Build something like this"],
- ["client","t5","Highlight · Security","CG","CyberGuard Dashboard","A cyber-security monitoring dashboard that turns threats, alerts and system health into a clear, actionable real-time view.",["Dashboard","Security","Analytics"],"#contact","Build something like this"],
- ["client","t6","Highlight · E-Commerce","ES","E-Shop Enterprise","An enterprise-grade e-commerce build with catalogue, cart, payments and admin tooling designed to scale with the business.",["E-Commerce","Payments","Web App"],"#contact","Build something like this"],
- ["client","t7","Highlight · AI","AI","AI Chat Assistant","An intelligent chat assistant that automates customer conversations and support — saving time while keeping replies helpful and on-brand.",["AI","Automation","Chatbot"],"#contact","Build something like this"]
+ ["oss","t3","GitHub · Utility","RD","myRDP — Remote Desktop Utility","A remote desktop utility for quick, dependable remote access and support sessions — built for real-world IT support work.",["Remote Access","IT Support"],"https://github.com/SujanPurkait/myRDP","View on GitHub"]
 ];
 
 var PLANS=[
@@ -2232,7 +2239,7 @@ var BOT_TOPICS=[
   en:"Business websites — fast, mobile-friendly, with enquiry form to your email, WhatsApp button and basic SEO. Tap any service card above for details, or message on "+WA+".",
   bn:"Business website — দ্রুত, mobile-friendly, email-এ enquiry form, WhatsApp button আর basic SEO সহ। বিস্তারিত জানতে "+WA+"-এ মেসেজ করুন।",
   hi:"Business website — fast, mobile-friendly, email par enquiry form, WhatsApp button aur basic SEO ke saath. Details ke liye "+WA+" par message karein."}],
- [/\bapp\b|android|ios|flutter|অ্যাপ|ऐप|मोबाइल ऐप/i,{
+ [/mobile\s*(app|application)|android|ios|flutter|\bapps?\b|অ্যাপ|मोबाइल|ऐप/i,{
   en:"Mobile apps — Android (and iOS with Flutter), clean design, forms/login/notifications as needed. Share your app idea on "+WA+".",
   bn:"Mobile app — Android (Flutter দিয়ে iOS-ও), পরিষ্কার design, দরকারমতো form/login/notification। আপনার app idea "+WA+"-এ বলুন।",
   hi:"Mobile app — Android (Flutter se iOS bhi), saaf design, zaroorat ke hisaab se form/login/notification. Apna app idea "+WA+" par batayein."}],
